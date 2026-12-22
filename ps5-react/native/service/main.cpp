@@ -89,8 +89,14 @@ JSValue print(JSContext* ctx,JSValueConst,int argc,JSValueConst* argv) {
   service::log(line.c_str());return JS_UNDEFINED;
 }
 bool directory(const std::string& path) {
-  for(std::size_t at=1;(at=path.find('/',at))!=std::string::npos;at++)if(mkdir(path.substr(0,at).c_str(),0700)&&errno!=EEXIST)return false;
-  return mkdir(path.c_str(),0700)==0||errno==EEXIST;
+  for(std::size_t at=1;(at=path.find('/',at))!=std::string::npos;at++){
+    const std::string parent=path.substr(0,at);
+    if(mkdir(parent.c_str(),0777)&&errno!=EEXIST)return false;
+    (void)chmod(parent.c_str(),0777);
+  }
+  if(mkdir(path.c_str(),0777)!=0&&errno!=EEXIST)return false;
+  (void)chmod(path.c_str(),0777);
+  return true;
 }
 bool extract() {
   service::resources=service::data+"/runtime-"+kServiceIdentity;
@@ -181,7 +187,7 @@ int main() {
   stage("storage.ready");
   // Lifetime ownership is an OS lock, not a stale heartbeat or PID file. The kernel
   // releases it on crash/exit, including a loader disconnect. A second ELF does no I/O.
-  const int lock=open((service::data+"/owner.lock").c_str(),O_CREAT|O_RDWR,0600);
+  const int lock=open((service::data+"/owner.lock").c_str(),O_CREAT|O_RDWR,0666);
   if(lock<0){startup_failure("Cannot open the service ownership lock.");return 1;}
   if(flock(lock,LOCK_EX|LOCK_NB)){
     const bool already_running=errno==EWOULDBLOCK||errno==EAGAIN;

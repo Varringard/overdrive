@@ -11,14 +11,20 @@
 </p>
 
 <p align="center">
-  <b>Ваш игровой магазин для PS5.</b><br>
-  Восставший из мёртвых, собранный заново из собственного бинарника, с полностью открытым исходным кодом.
+  <b>Ваш игровой магазин для PS5 (форк для PS5 14.10).</b><br>
+  Форк <a href="https://github.com/MyLuxy/overdrive">MyLuxy/overdrive</a>, адаптированный под прошивку <b>PS5 14.10</b>.
 </p>
 
+> [!IMPORTANT]
+> **Форк для PS5 14.10 (`Varringard/overdrive`)**
+> - Обновлён `ps5-payload-sdk` с `v0.42` до `v0.50` для поддержки оффсетов ядра PS5 14.00–14.22 (необходимо для работы `lapy.elf`, `pkg-installer.elf`, `browser-capture.elf`, `relauncher.elf` и `overdrive-service.elf`).
+> - Исправлены права доступа для `/data/ps5-react` и `owner.lock` (`0777` / `0666`) между `eboot.bin` и `overdrive-service.elf`, чтобы загрузки, кэш и фоновый сервис не падали с `EACCES` и не откатывались в переполненный `/download0`.
+> - Исправлена установка бинарника `esbuild` при сборке в `ps5-react/tools/common.py` (убран флаг `--omit=optional`).
+> - Проверено на реальной PS5 с прошивкой `14.10` (`14.090.001`).
+
 <p align="center">
-  <a href="https://github.com/MyLuxy/overdrive/releases/latest"><img src="https://img.shields.io/github/v/release/MyLuxy/overdrive?style=for-the-badge&label=release&labelColor=0b0b0d&color=2a2a2f" alt="Последний релиз" width="197"></a>
-  <a href="https://github.com/MyLuxy/overdrive/releases"><img src="https://img.shields.io/github/downloads/MyLuxy/overdrive/total?style=for-the-badge&label=downloads&labelColor=0b0b0d&color=2a2a2f" alt="Скачивания" width="183"></a>
-  <a href="https://ko-fi.com/myluxy"><img src=".github/sponsor-badge.svg" alt="Поддержать MyLuxy на Ko-fi" width="180"></a>
+  <a href="https://github.com/Varringard/overdrive/releases/latest"><img src="https://img.shields.io/github/v/release/Varringard/overdrive?style=for-the-badge&label=release&labelColor=0b0b0d&color=2a2a2f" alt="Последний релиз" width="197"></a>
+  <a href="https://github.com/Varringard/overdrive/releases"><img src="https://img.shields.io/github/downloads/Varringard/overdrive/total?style=for-the-badge&label=downloads&labelColor=0b0b0d&color=2a2a2f" alt="Скачивания" width="183"></a>
 </p>
 
 <p align="center">

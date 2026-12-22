@@ -11,14 +11,20 @@
 </p>
 
 <p align="center">
-  <b>Your PS5 game store.</b><br>
-  Back from the dead, rebuilt from its own binary, with every line of source in the open.
+  <b>Your PS5 game store (PS5 14.10 Fork).</b><br>
+  Fork of <a href="https://github.com/MyLuxy/overdrive">MyLuxy/overdrive</a> adapted for <b>PS5 firmware 14.10</b>.
 </p>
 
+> [!IMPORTANT]
+> **PS5 14.10 Fork (`Varringard/overdrive`)**
+> - Updated `ps5-payload-sdk` from `v0.42` to `v0.50` to add PS5 14.00–14.22 kernel offsets (required for `lapy.elf` filesystem elevation, `pkg-installer.elf`, `browser-capture.elf`, `relauncher.elf`, and `overdrive-service.elf`).
+> - Fixed `/data/ps5-react` directory and lock permissions (`0777` / `0666`) between `eboot.bin` and `overdrive-service.elf` so downloads, service storage, and caching do not fall back to the full `/download0` image with `EACCES`.
+> - Fixed `esbuild` platform binary installation in `ps5-react/tools/common.py` (removed `--omit=optional`).
+> - Verified on PS5 firmware `14.10` (`14.090.001`).
+
 <p align="center">
-  <a href="https://github.com/MyLuxy/overdrive/releases/latest"><img src="https://img.shields.io/github/v/release/MyLuxy/overdrive?style=for-the-badge&label=release&labelColor=0b0b0d&color=2a2a2f" alt="Latest release" width="197"></a>
-  <a href="https://github.com/MyLuxy/overdrive/releases"><img src="https://img.shields.io/github/downloads/MyLuxy/overdrive/total?style=for-the-badge&label=downloads&labelColor=0b0b0d&color=2a2a2f" alt="Downloads" width="183"></a>
-  <a href="https://ko-fi.com/myluxy"><img src=".github/sponsor-badge.svg" alt="Sponsor MyLuxy on Ko-fi" width="180"></a>
+  <a href="https://github.com/Varringard/overdrive/releases/latest"><img src="https://img.shields.io/github/v/release/Varringard/overdrive?style=for-the-badge&label=release&labelColor=0b0b0d&color=2a2a2f" alt="Latest release" width="197"></a>
+  <a href="https://github.com/Varringard/overdrive/releases"><img src="https://img.shields.io/github/downloads/Varringard/overdrive/total?style=for-the-badge&label=downloads&labelColor=0b0b0d&color=2a2a2f" alt="Downloads" width="183"></a>
 </p>
 
 <p align="center">

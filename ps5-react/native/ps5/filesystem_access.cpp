@@ -114,8 +114,15 @@ void remove_legacy_image_cache() {
 }
 
 bool ensure_directory(const char* path) {
-  if (mkdir(path, 0700) == 0) return true;
-  return errno == EEXIST && accessible(path);
+  if (mkdir(path, 0777) == 0) {
+    (void)chmod(path, 0777);
+    return true;
+  }
+  if (errno == EEXIST && accessible(path)) {
+    (void)chmod(path, 0777);
+    return true;
+  }
+  return false;
 }
 
 // /<name> as it was before elevation. The helper replaces only the process's root and jail: this
